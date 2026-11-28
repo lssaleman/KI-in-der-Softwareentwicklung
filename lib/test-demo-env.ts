@@ -1,6 +1,6 @@
 //ausführbar mit npm run test-demo-env
 
-import { loadDemoEnv } from "./demo-db.ts"
+import { loadDemoEnv } from "../scripts/demo-db.ts"
 import { createClient } from "@supabase/supabase-js"
 import * as net from "node:net"
 
