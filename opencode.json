@@ -26,7 +26,7 @@
       "*eslint.config.*": "deny",
       "*.prettierrc*": "deny",
       "*.prettierignore": "deny",
-      "*next.config.*": "ask",
+      "*next.config.*": "allow",
       "*package.json": "ask",
       "*package-lock.json": "ask",
       "*vitest.config.ts": "deny",
