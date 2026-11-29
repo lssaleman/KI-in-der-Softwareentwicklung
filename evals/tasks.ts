@@ -1,10 +1,10 @@
 export type EvalTask = {
-  id: string
-  size: 'S' | 'M' | 'L'
-  start: string
-  minutes: number
-  check: { hidden: true } | { hidden: false; files: string[] }
-}
+  id: string;
+  size: "S" | "M" | "L";
+  start: string;
+  minutes: number;
+  check: { hidden: true } | { hidden: false; files: string[] };
+};
 
 export const TASKS: EvalTask[] = [
   {
@@ -13,8 +13,17 @@ export const TASKS: EvalTask[] = [
     start: "tests-startzustand",
     minutes: 15,
     check: {
-      hidden: true
-    }
+      hidden: true,
+    },
+  },
+  {
+    id: "spartenwebseite",
+    size: "S",
+    start: "tests-startzustand",
+    minutes: 20,
+    check: {
+      hidden: true,
+    },
   },
   {
     id: "mitgliedschaft",
@@ -23,10 +32,8 @@ export const TASKS: EvalTask[] = [
     minutes: 25,
     check: {
       hidden: false,
-      files: [
-        "evals/tests/acceptance/mitgliedsschaft.test.ts"
-      ]
-    }
+      files: ["evals/tests/acceptance/mitgliedsschaft.test.ts"],
+    },
   },
   {
     id: "eventseite",
@@ -35,10 +42,8 @@ export const TASKS: EvalTask[] = [
     minutes: 25,
     check: {
       hidden: false,
-      files: [
-        "evals/tests/acceptance/eventseite.test.ts"
-      ]
-    }
+      files: ["evals/tests/acceptance/eventseite.test.ts"],
+    },
   },
   {
     id: "vorstandsseite",
@@ -46,8 +51,8 @@ export const TASKS: EvalTask[] = [
     start: "tests-startzustand",
     minutes: 15,
     check: {
-      hidden: true
-    }
+      hidden: true,
+    },
   },
   {
     id: "suchfunktion",
@@ -55,7 +60,7 @@ export const TASKS: EvalTask[] = [
     start: "tests-startzustand",
     minutes: 10,
     check: {
-      hidden: true
-    }
+      hidden: true,
+    },
   },
 ];
