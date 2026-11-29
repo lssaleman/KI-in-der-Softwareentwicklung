@@ -1,7 +1,7 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { getEvents } from "../app/services/eventService";
-import { supabase } from "../lib/supabase/supabase";
+import { getEvents } from "@/app/services/eventService";
+import { supabase } from "@/lib/supabase/supabase";
 
 vi.mock("../src/lib/supabase", () => ({
   supabase: {

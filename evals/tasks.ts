@@ -40,4 +40,13 @@ export const TASKS: EvalTask[] = [
       ]
     }
   },
+  {
+    id: "vorstandsseite",
+    size: "M",
+    start: "tests-startzustand",
+    minutes: 15,
+    check: {
+      hidden: true
+    }
+  },
 ];
