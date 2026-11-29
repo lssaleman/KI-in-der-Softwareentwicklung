@@ -49,4 +49,13 @@ export const TASKS: EvalTask[] = [
       hidden: true
     }
   },
+  {
+    id: "suchfunktion",
+    size: "S",
+    start: "tests-startzustand",
+    minutes: 10,
+    check: {
+      hidden: true
+    }
+  },
 ];
