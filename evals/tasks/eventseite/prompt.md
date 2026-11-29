@@ -1,4 +1,4 @@
-# Prompt 3: Eventseite (Supabase, Migration Files und Testdaten)
+# Prompt 3: L – Eventseite (Supabase, Migration Files und Testdaten)
 
 Erstelle eine Eventseite, die Events aus einer Supabase-Datenbank abruft und übersichtlich darstellt.
 

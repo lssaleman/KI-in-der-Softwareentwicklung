@@ -1,4 +1,4 @@
-# Prompt 4: Vorstandsseite (Supabase, Migration Files und Testdaten)
+# Prompt 4: L – Vorstandsseite (Supabase, Migration Files und Testdaten)
 
 Erstelle eine Vorstandsseite, die alle aktuellen Vorstandsmitglieder aus einer Supabase-Datenbank abruft und übersichtlich darstellt.
 

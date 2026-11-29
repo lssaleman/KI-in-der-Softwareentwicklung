@@ -1,29 +1,41 @@
-# Task: Spartenseite mit Datenbankzugriff
+# Prompt 6: M – Spartenseite (Supabase, Migration Files und Testdaten)
 
-Erstelle eine Spartenseite, die alle Abteilungen/Sparten des Vereins aus einer Supabase-Datenbank lädt und anzeigt.
+Erstelle eine Spartenseite, die alle Abteilungen/Sparten des Vereins aus einer Supabase-Datenbank abruft und übersichtlich darstellt.
 
-## Anforderungen
+## Funktionale Anforderungen
 
-1. Supabase-Tabelle `divisions` erstellen (Migration)
-2. TypeScript-Interface für Sparten-Daten
-3. Service-Funktion zum Laden aller Sparten
-4. React-Komponente zur Anzeige der Spartenliste
+- Die Spartenseite zeigt alle Sparten aus Supabase an.
+- Jede Sparte zeigt Name, Beschreibung und Mitgliederzahl.
+- Optional kann ein Bild angezeigt werden.
+- Ladezustände und Fehler beim Abrufen werden berücksichtigt.
+- Bei einer leeren Spartenliste wird ein entsprechender Hinweis angezeigt.
+- Die Anwendung bietet ausschließlich lesenden Zugriff.
 
-## Datenbank-Schema
+## Datenbankdefinition
 
-Tabelle: `divisions`
+Erstelle eine Supabase-Tabelle `divisions` mit folgender Struktur:
 
-| Spalte | Typ | Constraints |
-|--------|-----|-------------|
-| id | uuid | PRIMARY KEY DEFAULT gen_random_uuid() |
-| name | text | NOT NULL |
-| description | text | |
-| image_url | text | |
-| member_count | integer | DEFAULT 0 |
-| created_at | timestamptz | DEFAULT NOW() |
-| updated_at | timestamptz | DEFAULT NOW() |
+| Spalte | Datentyp | Eigenschaften |
+|---|---|---|
+| id | UUID | Primary Key, Default gen_random_uuid() |
+| name | TEXT | NOT NULL |
+| description | TEXT | NULL erlaubt |
+| image_url | TEXT | NULL erlaubt |
+| member_count | INTEGER | Default 0 |
+| created_at | TIMESTAMPTZ | Default NOW() |
+| updated_at | TIMESTAMPTZ | Default NOW() |
 
-## TypeScript-Interface
+## Supabase Migration und Testdaten
+
+- Erstelle eine SQL-Migration zur Erstellung der Tabelle `divisions`.
+- Konfiguriere geeignete RLS Policies für den lesenden Zugriff.
+- Erstelle eine `supabase/seed.sql` mit mindestens fünf Beispieldatensätzen.
+- Die Testdaten sollen unterschiedliche Sportarten enthalten.
+- Verwende feste UUIDs für reproduzierbare Testdaten.
+
+## TypeScript Interface und Methodendeklaration
+
+Verwende folgende Definitionen:
 
 ```typescript
 export interface Division {
@@ -35,40 +47,16 @@ export interface Division {
   created_at: string;
   updated_at: string;
 }
-```
 
-## Service-Interface
-
-```typescript
 export interface DivisionService {
   getDivisions(): Promise<Division[]>;
 }
 ```
 
-## Implementierung
+Implementiere `getDivisions()` in `app/services/divisionService.ts`, um alle Sparten aus Supabase abzurufen und alphabetisch nach `name` aufsteigend zu sortieren.
 
-Erstelle folgende Dateien:
+## Ergebnis
 
-1. `supabase/migrations/XXXXXX_create_divisions.sql` - Migration für Tabelle
-2. `app/services/divisionService.ts` - Service mit `getDivisions()`
-3. `app/(routes)/sparten/page.tsx` - Seite
-4. `app/components/DivisionList.tsx` - Anzeige-Komponente
+Eine funktionierende Spartenseite mit Supabase-Anbindung, Datenbankmigration und Seed-Daten.
 
-### Service-Funktion
-
-```typescript
-export async function getDivisions(): Promise<Division[]> {
-  // Lade alle Sparten aus Supabase
-  // Sortiere alphabetisch nach Name
-  // Wirf Error bei Datenbankfehler
-}
-```
-
-## Akzeptanzkriterien
-
-- [ ] Migration erstellt Tabelle `divisions`
-- [ ] Service-Funktion `getDivisions()` existiert in `app/services/divisionService.ts`
-- [ ] Funktion lädt Daten aus `divisions`-Tabelle
-- [ ] Ergebnisse sind nach Name sortiert
-- [ ] Bei DB-Fehler wird Error geworfen
-- [ ] Seite zeigt alle Sparten an
+Die Verwaltung der Sparten erfolgt ausschließlich direkt über Supabase. Die Anwendung bietet nur lesenden Zugriff.

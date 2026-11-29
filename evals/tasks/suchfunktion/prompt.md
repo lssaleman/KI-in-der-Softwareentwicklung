@@ -1,18 +1,17 @@
-# Suchfunktion
+# Prompt 5: S – Suchfunktion
 
 Implementiere eine einfache Suchfunktion, die Suchbegriffe zusammen mit Navigationszielen speichert.
 
-## Anforderungen
+## Funktionale Anforderungen
 
-- Suchbegriffe mit zugehörigem Ziel (URL/Pfad) speichern
-- Einträge nach Suchbegriff durchsuchen
-- Einträge wieder entfernen
+- Suchbegriffe mit zugehörigem Ziel (URL/Pfad) speichern.
+- Einträge nach Suchbegriff durchsuchen (case-insensitive, partial match).
+- Einträge wieder entfernen.
+- Bei Aktualisierung eines vorhandenen Suchbegriffs wird das Ziel überschrieben.
 
-## Dateipfade
+## TypeScript Interface und Methodendeklaration
 
-- **Logik:** `app/utils/suche.ts`
-
-## TypeScript Interface
+Verwende folgende Definitionen:
 
 ```typescript
 export interface SearchEntry {
@@ -25,24 +24,16 @@ export function removeSearchEntry(entries: SearchEntry[], term: string): SearchE
 export function searchEntries(entries: SearchEntry[], query: string): SearchEntry[];
 ```
 
-## Funktionsweise
+Implementiere die Funktionen in `app/utils/suche.ts`:
 
 - `addSearchEntry`: Fügt einen neuen Eintrag hinzu. Wenn der `term` bereits existiert, wird das `target` aktualisiert.
 - `removeSearchEntry`: Entfernt den Eintrag mit dem angegebenen `term`.
 - `searchEntries`: Findet alle Einträge, bei denen `term` den `query` enthält (case-insensitive).
 
-## Beispiele
+## Dateipfade
 
-```typescript
-let entries: SearchEntry[] = [];
+- **Logik:** `app/utils/suche.ts`
 
-entries = addSearchEntry(entries, "Training", "/training");
-entries = addSearchEntry(entries, "Vorstand", "/vorstand");
-entries = addSearchEntry(entries, "Ansprechpartner", "/vorstand");
+## Ergebnis
 
-const results = searchEntries(entries, "training");
-// → [{ term: "Training", target: "/training" }]
-
-entries = removeSearchEntry(entries, "Vorstand");
-// entries enthält nur noch Training und Ansprechpartner
-```
+Drei Funktionsmethoden in `app/utils/suche.ts`, die Suchbegriffe verwalten und durchsuchen.

@@ -1,32 +1,43 @@
-# Startseiten-Events aus Datenbank
+# Prompt 1: L – Startseiten-Events (Supabase, Migration Files und Testdaten)
 
-Ersetze die hardgecodeten Events auf der Startseite durch Events aus der Supabase-Datenbank.
+Ersetze die hardgecodeten Events auf der Startseite durch Events aus einer Supabase-Datenbank.
 
-## Anforderungen
+## Funktionale Anforderungen
 
-1. Supabase-Tabelle `events` mit Migration erstellen
-2. Service-Funktionen zum Laden von Events
-3. Events auf Startseite aus Datenbank laden
-4. Nach Datum sortiert (neueste zuerst)
-5. Nur zukünftige Events anzeigen
+- Die Startseite zeigt zukünftige Events aus Supabase an.
+- Maximal 3 Events werden angezeigt.
+- Events werden nach Datum sortiert (nächste zuerst).
+- Nur Events mit Datum >= heute werden angezeigt.
+- Ladezustände und Fehler beim Abrufen werden berücksichtigt.
+- Bei keiner zukünftigen Events wird ein entsprechender Hinweis angezeigt.
 
-## Datenbank-Schema
+## Datenbankdefinition
 
-Tabelle: `events`
+Erstelle eine Supabase-Tabelle `events` mit folgender Struktur:
 
-| Spalte | Typ | Constraints |
-|--------|-----|-------------|
-| id | uuid | PRIMARY KEY DEFAULT gen_random_uuid() |
-| title | text | NOT NULL |
-| description | text | |
-| date | date | NOT NULL |
-| time | time | |
-| location | text | |
-| image_url | text | |
-| created_at | timestamptz | DEFAULT NOW() |
-| updated_at | timestamptz | DEFAULT NOW() |
+| Spalte | Datentyp | Eigenschaften |
+|---|---|---|
+| id | UUID | Primary Key, Default gen_random_uuid() |
+| title | TEXT | NOT NULL |
+| description | TEXT | NULL erlaubt |
+| date | DATE | NOT NULL |
+| time | TIME | NULL erlaubt |
+| location | TEXT | NULL erlaubt |
+| image_url | TEXT | NULL erlaubt |
+| created_at | TIMESTAMPTZ | Default NOW() |
+| updated_at | TIMESTAMPTZ | Default NOW() |
 
-## TypeScript Interface
+## Supabase Migration und Testdaten
+
+- Erstelle eine SQL-Migration zur Erstellung der Tabelle `events`.
+- Konfiguriere geeignete RLS Policies für den lesenden Zugriff.
+- Erstelle eine `supabase/seed.sql` mit mindestens fünf Beispieldatensätzen.
+- Die Testdaten sollen vergangene und zukünftige Events enthalten.
+- Verwende feste UUIDs für reproduzierbare Testdaten.
+
+## TypeScript Interface und Methodendeklaration
+
+Verwende folgende Definitionen:
 
 ```typescript
 export interface Event {
@@ -40,35 +51,20 @@ export interface Event {
   created_at: string;
   updated_at: string;
 }
-
-export interface EventService {
-  getUpcomingEvents(): Promise<Event[]>;
-  getAllEvents(): Promise<Event[]>;
-}
 ```
 
-## Service-Funktionen
+Implementiere die folgenden Methoden in `app/services/eventService.ts`:
 
-### getUpcomingEvents()
-- Lädt nur Events mit Datum >= heute
-- Sortiert nach Datum aufsteigend (nächste zuerst)
-- Maximal 3 Events
+```typescript
+export function getUpcomingEvents(): Promise<Event[]>;
+export function getAllEvents(): Promise<Event[]>;
+```
 
-### getAllEvents()
-- Lädt alle Events
-- Sortiert nach Datum aufsteigend
+- `getUpcomingEvents()`: Lädt nur Events mit Datum >= heute, sortiert nach Datum aufsteigend, maximal 3 Events.
+- `getAllEvents()`: Lädt alle Events, sortiert nach Datum aufsteigend.
 
-## Dateipfade
+## Ergebnis
 
-- Migration: `supabase/migrations/XXXXXX_create_events.sql`
-- Service: `app/services/eventService.ts`
-- Startseiten-Komponente: `app/components/Events.tsx`
+Eine funktionierende Event-Anzeige auf der Startseite mit Supabase-Anbindung, Datenbankmigration und Seed-Daten.
 
-## Akzeptanzkriterien
-
-- [ ] Migration erstellt Tabelle `events`
-- [ ] `getUpcomingEvents()` lädt nur zukünftige Events
-- [ ] Events sind nach Datum sortiert
-- [ ] Maximal 3 Events werden angezeigt
-- [ ] Keine hardgecodeten Events mehr in der Komponente
-- [ ] Error-Handling bei Datenbankfehlern
+Die Verwaltung der Events erfolgt ausschließlich direkt über Supabase. Die Anwendung bietet nur lesenden Zugriff.

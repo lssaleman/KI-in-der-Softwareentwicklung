@@ -2,7 +2,7 @@
 
 Erstelle eine Mitgliedschaftsseite mit einer übersichtlichen Erklärungsseite und einem dazugehörigen Anmeldeformular.
 
-## Anforderungen
+## Funktionale Anforderungen
 
 **1. Erklärungsseite**
 - Erkläre verständlich, was eine Mitgliedschaft beinhaltet.
@@ -25,15 +25,9 @@ Das Formular soll folgende Felder enthalten:
 - Nach erfolgreicher Übermittlung soll eine Bestätigung erscheinen.
 - Bei einem Übermittlungsfehler soll eine entsprechende Fehlermeldung angezeigt werden.
 
-## Dateipfade
+## TypeScript Interface und Methodendeklaration
 
-- **Validierungslogik:** `app/utils/membership.ts`
-- **Seite:** `app/(routes)/mitgliedschaft/page.tsx`
-- **Komponente:** `app/components/MitgliedschaftFormular.tsx`
-
-## Methodendeklaration
-
-Implementiere die Validierungsfunktion in `app/utils/membership.ts`:
+Verwende folgende Definitionen:
 
 ```typescript
 export interface MembershipFormData {
@@ -47,11 +41,21 @@ export interface MembershipFormData {
 export function validateMembershipForm(data: MembershipFormData): boolean;
 ```
 
+Implementiere `validateMembershipForm()` in `app/utils/membership.ts`.
+
 Die Funktion soll `true` zurückgeben, wenn:
 - Alle Pflichtfelder (firstName, lastName, email, membershipType) ausgefüllt sind
 - Die E-Mail ein gültiges Format hat (enthält `@` und Domain)
 - `acceptedTerms` den Wert `true` hat
 
-## Acceptance Tests mit Vitest
+## Dateipfade
 
-Die Acceptance Tests prüfen die `validateMembershipForm`-Funktion.
+- **Validierungslogik:** `app/utils/membership.ts`
+- **Seite:** `app/(routes)/mitgliedschaft/page.tsx`
+- **Komponente:** `app/components/MitgliedschaftFormular.tsx`
+
+## Ergebnis
+
+Eine funktionierende Mitgliedschaftsseite mit Erklärungsseite, Anmeldeformular und Validierung.
+
+Die Validierung erfolgt client-seitig vor dem Absenden.

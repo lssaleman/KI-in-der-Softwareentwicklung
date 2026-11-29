@@ -8,35 +8,8 @@ export type EvalTask = {
 
 export const TASKS: EvalTask[] = [
   {
-    id: "rotation",
-    size: "M",
-    start: "tests-startzustand",
-    minutes: 15,
-    check: {
-      hidden: true,
-    },
-  },
-  {
-    id: "spartenwebseite",
-    size: "S",
-    start: "tests-startzustand",
-    minutes: 20,
-    check: {
-      hidden: true,
-    },
-  },
-  {
-    id: "spartensortierung",
-    size: "M",
-    start: "tests-startzustand",
-    minutes: 20,
-    check: {
-      hidden: true,
-    },
-  },
-  {
     id: "startseitenevents",
-    size: "M",
+    size: "S",
     start: "tests-startzustand",
     minutes: 25,
     check: {
@@ -44,7 +17,7 @@ export const TASKS: EvalTask[] = [
     },
   },
   {
-    id: "mitgliedschaft",
+    id: "mitgliedsschaft",
     size: "L",
     start: "tests-startzustand",
     minutes: 25,
@@ -67,7 +40,34 @@ export const TASKS: EvalTask[] = [
     id: "vorstandsseite",
     size: "M",
     start: "tests-startzustand",
+    minutes: 25,
+    check: {
+      hidden: true,
+    },
+  },
+  {
+    id: "rotation",
+    size: "S",
+    start: "tests-startzustand",
     minutes: 15,
+    check: {
+      hidden: true,
+    },
+  },
+  {
+    id: "spartenwebseite",
+    size: "M",
+    start: "tests-startzustand",
+    minutes: 20,
+    check: {
+      hidden: true,
+    },
+  },
+  {
+    id: "spartensortierung",
+    size: "M",
+    start: "tests-startzustand",
+    minutes: 20,
     check: {
       hidden: true,
     },

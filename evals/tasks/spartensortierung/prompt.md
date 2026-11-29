@@ -1,20 +1,31 @@
-# Spartensortierung und Filter
+# Prompt 8: M – Spartensortierung und Filter
 
-Implementiere eine Funktion, die alle Sparten aus der Datenbank lädt, alphabetisch nach Name sortiert und nach einem Suchbegriff filtert.
+Implementiere Funktionen, die alle Sparten aus der Datenbank laden, alphabetisch nach Name sortiert und nach einem Suchbegriff filterbar macht.
 
-## Anforderungen
+## Funktionale Anforderungen
 
-- Alle Sparten aus Supabase-Tabelle `divisions` laden
-- Ergebnis alphabetisch nach Name sortieren (ascending)
-- Optionale Filterung nach Name (case-insensitive, partial match)
-- Error-Handling bei Datenbankfehlern
+- Alle Sparten aus Supabase-Tabelle `divisions` laden.
+- Ergebnis alphabetisch nach Name sortieren (ascending).
+- Optionale Filterung nach Name (case-insensitive, partial match).
+- Error-Handling bei Datenbankfehlern.
 
-## Dateipfade
+## Datenbankdefinition
 
-- Service: `app/services/divisionService.ts`
-- Daten: Supabase-Tabelle `divisions`
+Die Supabase-Tabelle `divisions` wurde bereits in Prompt 6 erstellt:
 
-## TypeScript Interface
+| Spalte | Datentyp | Eigenschaften |
+|---|---|---|
+| id | UUID | Primary Key, Default gen_random_uuid() |
+| name | TEXT | NOT NULL |
+| description | TEXT | NULL erlaubt |
+| image_url | TEXT | NULL erlaubt |
+| member_count | INTEGER | Default 0 |
+| created_at | TIMESTAMPTZ | Default NOW() |
+| updated_at | TIMESTAMPTZ | Default NOW() |
+
+## TypeScript Interface und Methodendeklaration
+
+Verwende folgende Definitionen:
 
 ```typescript
 export interface Division {
@@ -26,30 +37,22 @@ export interface Division {
   created_at: string;
   updated_at: string;
 }
-
-export interface DivisionService {
-  getAllDivisions(): Promise<Division[]>;
-  getDivisionsSorted(): Promise<Division[]>;
-  filterDivisions(divisions: Division[], query: string): Division[];
-}
 ```
 
-## Funktionen
+Implementiere die folgenden Methoden in `app/services/divisionService.ts`:
 
-### getAllDivisions()
-Lädt alle Sparten aus der Datenbank.
+```typescript
+export function getAllDivisions(): Promise<Division[]>;
+export function getDivisionsSorted(): Promise<Division[]>;
+export function filterDivisions(divisions: Division[], query: string): Division[];
+```
 
-### getDivisionsSorted()
-Lädt alle Sparten und gibt sie alphabetisch nach Name sortiert zurück.
+- `getAllDivisions()`: Lädt alle Sparten aus der Datenbank.
+- `getDivisionsSorted()`: Lädt alle Sparten und gibt sie alphabetisch nach Name sortiert zurück.
+- `filterDivisions(divisions, query)`: Filtert eine Liste von Sparten nach einem Suchbegriff (case-insensitive, partial match im Namen).
 
-### filterDivisions(divisions, query)
-Filtert eine Liste von Sparten nach einem Suchbegriff (case-insensitive, partial match im Namen).
+## Ergebnis
 
-## Akzeptanzkriterien
+Drei Funktionsmethoden in `app/services/divisionService.ts`, die Sparten laden, sortieren und filtern.
 
-- [ ] Alle Sparten werden geladen
-- [ ] Ergebnis ist alphabetisch nach Name sortiert
-- [ ] Filterung funktioniert case-insensitive
-- [ ] Filterung findet partial matches
-- [ ] Leerer Filter gibt alle Sparten zurück
-- [ ] Error bei Datenbankfehler wird geworfen
+Die Tabelle `divisions` muss bereits existieren (siehe Prompt 6).
