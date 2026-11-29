@@ -1,4 +1,8 @@
-import type { Sponsor } from "@/lib/data/sponsoren";
+export interface Sponsor {
+  name: string;
+  logo: string;
+  website: string;
+}
 
 export function hatGueltigesLogo(sponsor: Sponsor): boolean {
   const logo = sponsor.logo.trim();

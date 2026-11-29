@@ -1,8 +1,4 @@
-export interface Sponsor {
-  name: string;
-  logo: string;
-  website: string;
-}
+import { Sponsor } from "@/app/utils/sponsoren";
 
 export const SPONSOREN: Sponsor[] = [
   {

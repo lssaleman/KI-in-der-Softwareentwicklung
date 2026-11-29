@@ -1,9 +1,4 @@
-export interface Veranstaltung {
-  id: string;
-  titel: string;
-  datum: Date;
-  beschreibung: string;
-}
+import { Veranstaltung } from "@/app/utils/veranstaltungen";
 
 export const VERANSTALTUNGEN: Veranstaltung[] = [
   {

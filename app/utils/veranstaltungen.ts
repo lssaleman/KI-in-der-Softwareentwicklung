@@ -1,4 +1,9 @@
-import type { Veranstaltung } from "@/lib/data/veranstaltungen";
+export interface Veranstaltung {
+  id: string;
+  titel: string;
+  datum: Date;
+  beschreibung: string;
+}
 
 export function getTop3Veranstaltungen(
   veranstaltungen: Veranstaltung[]
