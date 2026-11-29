@@ -26,6 +26,15 @@ export const TASKS: EvalTask[] = [
     },
   },
   {
+    id: "spartensortierung",
+    size: "M",
+    start: "tests-startzustand",
+    minutes: 20,
+    check: {
+      hidden: true,
+    },
+  },
+  {
     id: "mitgliedschaft",
     size: "L",
     start: "tests-startzustand",
