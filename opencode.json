@@ -35,7 +35,7 @@
       "*vitest.setup.ts": "deny",
       "*agent-logs/verification-logs/*-logs/*": "deny",
       "*agent-logs/performance-logs/*": "deny",
-      "*agent-logs/client-requests/*": "ask"
+      "*agent-logs/client-requests/*": "allow"
     },
     "bash": {
       "*": "ask",
