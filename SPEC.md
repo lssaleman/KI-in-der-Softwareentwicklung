@@ -245,9 +245,3 @@ also offers a simple way to sign up for a trial training session.
   - [ ] If the client specifies colours or shapes, these are used instead.
   - [ ] The same colours and shapes are used consistently on every page.
   - [ ] All colour combinations still meet the contrast requirements of N3.
-
-## 5. Out of Scope
-
-- Login and user accounts
-- Role and permission management
-- Connection to a real database
