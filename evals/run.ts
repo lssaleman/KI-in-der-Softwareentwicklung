@@ -200,15 +200,30 @@ async function check(task: EvalTask, dir: string, logDir: string, label: string)
     lint: false,
     pass: false,
   }
-  // Tests as in the start state, whatever the agent did to them.
-  git(dir, 'checkout', 'HEAD', '--', 'tests')
+  const trackedTests = git(dir, 'ls-files', '--', 'tests')
+  if (trackedTests) git(dir, 'checkout', 'HEAD', '--', 'tests')
+  mkdirSync(path.join(dir, 'tests', 'acceptance'), { recursive: true })
+
+  const copied: string[] = []
+  const copyCheck = (source: string, name: string): string => {
+    const target = path.join('tests', 'acceptance', name)
+    copyFileSync(source, path.join(dir, target))
+    copied.push(target)
+    return target
+  }
+
   let files: string[]
   if (task.check.hidden) {
-    const target = path.join('tests', 'acceptance', `zz-eval-${task.id}.test.ts`)
-    copyFileSync(path.join(ROOT, 'evals', 'tasks', task.id, 'check.test.ts'), path.join(dir, target))
-    files = [target]
+    files = [
+      copyCheck(
+        path.join(ROOT, 'evals', 'tasks', task.id, 'check.test.ts'),
+        `zz-eval-${task.id}.test.ts`,
+      ),
+    ]
   } else {
-    files = task.check.files
+    files = task.check.files.map((file) =>
+      copyCheck(path.join(ROOT, file), `zz-eval-${task.id}-${path.basename(file)}`),
+    )
   }
 
   const reset = await resetDb(dir)
@@ -217,6 +232,10 @@ async function check(task: EvalTask, dir: string, logDir: string, label: string)
   const vitest = path.join(dir, 'node_modules', '.bin', 'vitest')
   if (reset.ok) {
     const config = process.env.KL_EVAL_VITEST_CONFIG ?? 'vitest.acceptance.config.ts'
+    // Use the runner's config, not a version the agent may have modified.
+    if (!process.env.KL_EVAL_VITEST_CONFIG) {
+      copyFileSync(path.join(ROOT, config), path.join(dir, config))
+    }
     const report = path.join(logDir, `${label}-acceptance.json`)
     const acc = await run(
       vitest,
@@ -234,6 +253,9 @@ async function check(task: EvalTask, dir: string, logDir: string, label: string)
   } else {
     result.acceptance = 'migration failed'
   }
+
+  // Hidden/acceptance checks must not affect typecheck or lint below.
+  for (const file of copied) rmSync(path.join(dir, file), { force: true })
 
   result.unit = (await run(vitest, ['run'], dir)).code === 0
   result.typecheck = (await run('npm', ['run', '--silent', 'typecheck'], dir)).code === 0
