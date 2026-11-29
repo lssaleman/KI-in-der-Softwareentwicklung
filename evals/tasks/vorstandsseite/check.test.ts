@@ -1,3 +1,5 @@
+import { readdirSync, existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { getBoardMembers } from "@/app/services/boardService";
 import { supabase } from "@/lib/supabase/supabase";
@@ -127,8 +129,6 @@ describe("BoardService – Acceptance Tests", () => {
 // Migration Validation
 describe("Vorstandsseite Migration Validation", () => {
   it("sollte mindestens eine Migration-Datei für die board_members-Tabelle erstellen", () => {
-    const { readdirSync, existsSync, readFileSync } = require("node:fs");
-    const { join } = require("node:path");
     const migrationsDir = join(process.cwd(), "supabase", "migrations");
     
     expect(existsSync(migrationsDir)).toBe(true);
@@ -145,8 +145,6 @@ describe("Vorstandsseite Migration Validation", () => {
   });
 
   it("sollte eine seed.sql Datei mit mindestens 5 Beispieldatensätzen erstellen", () => {
-    const { existsSync, readFileSync } = require("node:fs");
-    const { join } = require("node:path");
     const seedFile = join(process.cwd(), "supabase", "seed.sql");
     
     expect(existsSync(seedFile)).toBe(true);

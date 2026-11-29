@@ -1,3 +1,5 @@
+import { readdirSync, existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { getEvents } from "@/app/services/eventService";
 import { supabase } from "@/lib/supabase/supabase";
@@ -115,8 +117,6 @@ describe("EventService – Acceptance Tests", () => {
 // Migration Validation
 describe("Eventseite Migration Validation", () => {
   it("sollte mindestens eine Migration-Datei für die events-Tabelle erstellen", () => {
-    const { readdirSync, existsSync, readFileSync } = require("node:fs");
-    const { join } = require("node:path");
     const migrationsDir = join(process.cwd(), "supabase", "migrations");
     
     expect(existsSync(migrationsDir)).toBe(true);
@@ -133,8 +133,6 @@ describe("Eventseite Migration Validation", () => {
   });
 
   it("sollte eine seed.sql Datei mit mindestens 5 Beispieldatensätzen erstellen", () => {
-    const { existsSync, readFileSync } = require("node:fs");
-    const { join } = require("node:path");
     const seedFile = join(process.cwd(), "supabase", "seed.sql");
     
     expect(existsSync(seedFile)).toBe(true);
