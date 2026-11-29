@@ -20,13 +20,11 @@
 
 import { execFileSync, spawn } from "node:child_process";
 import {
-  closeSync,
   copyFileSync,
   createWriteStream,
   existsSync,
   mkdirSync,
   mkdtempSync,
-  openSync,
   readFileSync,
   rmSync,
   symlinkSync,
@@ -362,17 +360,6 @@ function runAgent(task: EvalTask, dir: string, opts: Options, logFile: string): 
 
 // ---------- usage ----------
 
-type ExportPart = {
-  type: string;
-  cost?: number;
-  tokens?: {
-    input: number;
-    output: number;
-    reasoning: number;
-    cache: { read: number; write: number };
-  };
-};
-
 function emptyUsage(): Usage {
   return {
     steps: 0,
@@ -388,59 +375,49 @@ function emptyUsage(): Usage {
   };
 }
 
-function exportTo(dir: string, id: string, file: string): Promise<void> {
-  return new Promise((resolve) => {
-    const fd = openSync(file, "w");
-    const child = spawn("opencode", ["export", id], {
-      cwd: dir,
-      env: { ...process.env, PWD: dir },
-      stdio: ["ignore", fd, "ignore"],
-    });
-    const done = () => {
-      closeSync(fd);
-      resolve();
-    };
-    child.on("error", done);
-    child.on("close", done);
-  });
-}
-
-async function usage(
-  dir: string,
-  sessions: string[],
-  logDir: string,
-  label: string,
-): Promise<Usage> {
+function parseJsonlUsage(jsonlPath: string): Usage {
   const total = emptyUsage();
-  for (const id of sessions.filter(Boolean)) {
-    // stdout goes straight into a file: through a pipe, opencode export cuts
-    // its output off at about 64 KB when it exits.
-    const file = path.join(logDir, `${label}-export-${id}.json`);
-    await exportTo(dir, id, file);
-    const text = readFileSync(file, "utf8");
-    const start = text.indexOf("{");
-    if (start < 0) continue;
-    let data: { messages?: { parts?: ExportPart[] }[] };
+  if (!existsSync(jsonlPath)) return total;
+
+  const text = readFileSync(jsonlPath, "utf8");
+  const lines = text.split("\n").filter((l) => l.trim());
+  const sessionIds = new Set<string>();
+
+  for (const line of lines) {
     try {
-      data = JSON.parse(text.slice(start));
+      const event = JSON.parse(line) as {
+        type?: string;
+        sessionID?: string;
+        part?: {
+          type?: string;
+          tool?: string;
+          tokens?: {
+            input: number;
+            output: number;
+            reasoning: number;
+            cache: { read: number; write: number };
+          };
+          cost?: number;
+        };
+      };
+      if (event.sessionID) sessionIds.add(event.sessionID);
+      if (!event.part) continue;
+      if (event.part.type === "tool") total.toolCalls += 1;
+      if (event.part.type === "compaction") total.compactions += 1;
+      if (event.part.type === "step-finish" && event.part.tokens) {
+        total.steps += 1;
+        total.cost += event.part.cost ?? 0;
+        total.input += event.part.tokens.input;
+        total.output += event.part.tokens.output;
+        total.reasoning += event.part.tokens.reasoning;
+        total.cacheRead += event.part.tokens.cache.read;
+        total.cacheWrite += event.part.tokens.cache.write;
+      }
     } catch {
-      console.warn(`     could not parse ${path.relative(ROOT, file)}`);
-      continue;
-    }
-    total.sessions += 1;
-    for (const part of (data.messages ?? []).flatMap((m) => m.parts ?? [])) {
-      if (part.type === "tool") total.toolCalls += 1;
-      if (part.type === "compaction") total.compactions += 1;
-      if (part.type !== "step-finish" || !part.tokens) continue;
-      total.steps += 1;
-      total.cost += part.cost ?? 0;
-      total.input += part.tokens.input;
-      total.output += part.tokens.output;
-      total.reasoning += part.tokens.reasoning;
-      total.cacheRead += part.tokens.cache.read;
-      total.cacheWrite += part.tokens.cache.write;
+      // skip malformed lines
     }
   }
+  total.sessions = sessionIds.size;
   return total;
 }
 
@@ -585,7 +562,7 @@ async function main() {
 
         const agent = await runAgent(task, dir, opts, path.join(logDir, `${label}.jsonl`));
         const result = await check(task, dir, logDir, label);
-        const used = await usage(dir, [agent.sessionId, ...agent.children], logDir, label);
+        const used = parseJsonlUsage(path.join(logDir, `${label}.jsonl`));
         rows.push({
           task: task.id,
           run: i,
