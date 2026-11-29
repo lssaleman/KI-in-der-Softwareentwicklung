@@ -1,4 +1,4 @@
-# Prompt 1: L – Startseiten-Events (Supabase, Migration Files und Testdaten)
+# Prompt 1: Startseiten-Events (Supabase, Migration Files und Testdaten)
 
 Ersetze die hardgecodeten Events auf der Startseite durch Events aus einer Supabase-Datenbank.
 

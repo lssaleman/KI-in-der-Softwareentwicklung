@@ -1,4 +1,4 @@
-# Prompt 5: S – Suchfunktion
+# Prompt 5: Suchfunktion
 
 Implementiere eine einfache Suchfunktion, die Suchbegriffe zusammen mit Navigationszielen speichert.
 

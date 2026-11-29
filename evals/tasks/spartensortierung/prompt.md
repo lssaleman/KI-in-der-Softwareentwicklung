@@ -1,4 +1,4 @@
-# Prompt 8: M – Spartensortierung und Filter
+# Prompt 8: Spartensortierung und Filter
 
 Implementiere Funktionen, die alle Sparten aus der Datenbank laden, alphabetisch nach Name sortiert und nach einem Suchbegriff filterbar macht.
 

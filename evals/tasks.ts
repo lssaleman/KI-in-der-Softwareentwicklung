@@ -9,7 +9,7 @@ export type EvalTask = {
 export const TASKS: EvalTask[] = [
   {
     id: "startseitenevents",
-    size: "S",
+    size: "M",
     start: "tests-startzustand",
     minutes: 25,
     check: {
@@ -37,7 +37,7 @@ export const TASKS: EvalTask[] = [
   },
   {
     id: "vorstandsseite",
-    size: "L",
+    size: "M",
     start: "tests-startzustand",
     minutes: 25,
     check: {
@@ -46,7 +46,7 @@ export const TASKS: EvalTask[] = [
   },
   {
     id: "rotation",
-    size: "M",
+    size: "S",
     start: "tests-startzustand",
     minutes: 15,
     check: {

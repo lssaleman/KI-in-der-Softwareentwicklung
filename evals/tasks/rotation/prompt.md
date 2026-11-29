@@ -1,4 +1,4 @@
-# Prompt 7: M – Sponsoren-Rotation
+# Prompt 7: Sponsoren-Rotation
 
 Implementiere eine automatische Rotation für die Sponsorenanzeige, da aktuell zu viele Sponsoren gleichzeitig nebeneinander angezeigt werden.
 

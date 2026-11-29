@@ -1,4 +1,4 @@
-# Prompt 2: L – Mitgliedschaft (Erklärungsseite und Formular)
+# Prompt 2: Mitgliedschaft (Erklärungsseite und Formular)
 
 Erstelle eine Mitgliedschaftsseite mit einer übersichtlichen Erklärungsseite und einem dazugehörigen Anmeldeformular.
 

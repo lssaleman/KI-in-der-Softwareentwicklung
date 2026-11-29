@@ -1,4 +1,4 @@
-# Prompt 6: M – Spartenseite (Supabase, Migration Files und Testdaten)
+# Prompt 6: Spartenseite (Supabase, Migration Files und Testdaten)
 
 Erstelle eine Spartenseite, die alle Abteilungen/Sparten des Vereins aus einer Supabase-Datenbank abruft und übersichtlich darstellt.
 
