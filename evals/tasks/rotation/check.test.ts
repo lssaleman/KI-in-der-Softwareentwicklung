@@ -9,8 +9,13 @@ import {
   stopSponsorRotation,
   pauseSponsorRotation,
   resumeSponsorRotation,
-  Sponsor,
 } from "@/app/utils/sponsoren";
+
+interface Sponsor {
+  name: string;
+  logo: string;
+  website: string;
+}
 
 const sponsors: Sponsor[] = [
   { name: "A", logo: "/a.png", website: "https://a.de" },

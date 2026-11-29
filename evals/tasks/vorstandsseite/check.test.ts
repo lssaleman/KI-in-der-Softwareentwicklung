@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { getBoardMembers } from "@/app/services/boardService";
 import { supabase } from "@/lib/supabase/supabase";
 
-vi.mock("../lib/supabase/supabase", () => ({
+vi.mock("@/lib/supabase/supabase", () => ({
   supabase: {
     from: vi.fn(),
   },

@@ -4,8 +4,9 @@ Implementiere eine automatische Rotation für die Sponsorenanzeige, da aktuell z
 
 ## Dateipfade
 
-- **Sponsor-Daten:** `app/lib/data/sponsoren.ts`
-- **Zu erweiternde Komponente:** `app/components/sponsoren.ts`
+- **Sponsor-Daten:** `lib/data/sponsoren.ts`
+- **Logik und Typ `Sponsor`:** `app/utils/sponsoren.ts`
+- **Zu erweiternde Komponente:** `app/components/SponsorenListe.tsx`
 
 ## Datenstruktur
 

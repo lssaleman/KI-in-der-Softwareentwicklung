@@ -63,7 +63,7 @@ export interface BoardService {
 }
 ```
 
-Implementiere `getBoardMembers()`, um alle Vorstandsmitglieder aus Supabase abzurufen und nach `sort_order` aufsteigend zu sortieren.
+Implementiere `getBoardMembers()` in `app/services/boardService.ts`, um alle Vorstandsmitglieder aus Supabase abzurufen und nach `sort_order` aufsteigend zu sortieren.
 
 ## Ergebnis
 

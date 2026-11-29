@@ -57,7 +57,7 @@ export interface EventService {
 }
 ```
 
-Implementiere `getEvents()`, um alle Events aus Supabase abzurufen.
+Implementiere `getEvents()` in `app/services/eventService.ts`, um alle Events aus Supabase abzurufen.
 
 ## Ergebnis
 
