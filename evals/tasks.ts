@@ -15,5 +15,29 @@ export const TASKS: EvalTask[] = [
     check: {
       hidden: true
     }
-  }
+  },
+  {
+    id: "mitgliedschaft",
+    size: "L",
+    start: "tests-startzustand",
+    minutes: 25,
+    check: {
+      hidden: false,
+      files: [
+        "evals/tests/acceptance/mitgliedsschaft.test.ts"
+      ]
+    }
+  },
+  {
+    id: "eventseite",
+    size: "L",
+    start: "tests-startzustand",
+    minutes: 25,
+    check: {
+      hidden: false,
+      files: [
+        "evals/tests/acceptance/eventseite.test.ts"
+      ]
+    }
+  },
 ];
