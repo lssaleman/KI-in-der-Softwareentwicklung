@@ -37,7 +37,7 @@ import { loadDemoEnv, runSupabase, tail } from "../scripts/demo-db.ts";
 import { TASKS, type EvalTask } from "./tasks.ts";
 
 const ROOT = process.cwd();
-const HARNESS_FILES = ["AGENTS.md", "opencode.json", ".opencode", "SPEC.md"];
+const HARNESS_FILES = ["AGENTS.md", "opencode.json", ".opencode", "SPEC.md", "next.config.ts"];
 
 type Options = {
   harness: string;
@@ -54,7 +54,7 @@ type Check = {
   migrations: boolean;
   acceptance: string; // "8/8", or an error
   acceptanceOk: boolean;
-  unit: boolean;
+  unit: { pass: boolean; passed: number; total: number };
   typecheck: boolean;
   lint: boolean;
   pass: boolean;
@@ -198,7 +198,7 @@ async function check(task: EvalTask, dir: string, logDir: string, label: string)
     migrations: false,
     acceptance: "",
     acceptanceOk: false,
-    unit: false,
+    unit: { pass: false, passed: 0, total: 0 },
     typecheck: false,
     lint: false,
     pass: false,
@@ -260,10 +260,21 @@ async function check(task: EvalTask, dir: string, logDir: string, label: string)
   // Hidden/acceptance checks must not affect typecheck or lint below.
   for (const file of copied) rmSync(path.join(dir, file), { force: true });
 
-  result.unit = (await run(vitest, ["run"], dir)).code === 0;
+  const unitReport = path.join(logDir, `${label}-unit.json`);
+  const unitRun = await run(vitest, ["run", "--reporter=json", `--outputFile=${unitReport}`], dir);
+  try {
+    const unitData = JSON.parse(readFileSync(unitReport, "utf8")) as VitestReport;
+    result.unit = {
+      pass: unitData.numTotalTests > 0 && unitData.numPassedTests === unitData.numTotalTests,
+      passed: unitData.numPassedTests,
+      total: unitData.numTotalTests,
+    };
+  } catch {
+    result.unit = { pass: unitRun.code === 0, passed: 0, total: 0 };
+  }
   result.typecheck = (await run("npm", ["run", "--silent", "typecheck"], dir)).code === 0;
   result.lint = (await run("npm", ["run", "--silent", "lint"], dir)).code === 0;
-  result.pass = result.acceptanceOk && result.unit && result.typecheck && result.lint;
+  result.pass = result.acceptanceOk && result.unit.pass && result.typecheck && result.lint;
   return result;
 }
 
@@ -442,14 +453,16 @@ function writeResults(rows: Row[], opts: Options, stamp: string, commit: string)
   const base = path.join(dir, `${stamp}-${opts.harness.replace(/[^\w.-]/g, "_")}`);
 
   const header =
-    "task,run,pass,acceptance,unit,typecheck,lint,migrations,exit,minutes,steps,tool_calls,sessions,compactions,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write,tokens_total,cost,session_id";
+    "task,run,pass,acceptance,unit_pass,unit_passed,unit_total,typecheck,lint,migrations,exit,minutes,steps,tool_calls,sessions,compactions,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write,tokens_total,cost,session_id";
   const csv = rows.map((r) =>
     [
       r.task,
       r.run,
       r.check.pass,
       r.check.acceptance,
-      r.check.unit,
+      r.check.unit.pass,
+      r.check.unit.passed,
+      r.check.unit.total,
       r.check.typecheck,
       r.check.lint,
       r.check.migrations,
@@ -573,7 +586,7 @@ async function main() {
           usage: used,
         });
         console.log(
-          `${result.pass ? "PASS" : "FAIL"} ${label.padEnd(20)} acceptance ${result.acceptance.padEnd(16)} ` +
+          `${result.pass ? "PASS" : "FAIL"} ${label.padEnd(20)} acc:${result.acceptance.padEnd(8)} unit:${result.unit.passed}/${result.unit.total} type:${result.typecheck ? "pass" : "FAIL"} lint:${result.lint ? "pass" : "FAIL"} mig:${result.migrations ? "pass" : "FAIL"} ` +
             `${fmt(agent.minutes, 1)} min, ${used.steps} steps, ${tokens(used)} tokens, ${agent.exit}`,
         );
       } catch (error) {
@@ -585,7 +598,7 @@ async function main() {
             migrations: false,
             acceptance: `check error: ${message}`,
             acceptanceOk: false,
-            unit: false,
+            unit: { pass: false, passed: 0, total: 0 },
             typecheck: false,
             lint: false,
             pass: false,
