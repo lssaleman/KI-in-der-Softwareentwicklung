@@ -32,13 +32,12 @@ export const TASKS: EvalTask[] = [
     start: "tests-startzustand",
     minutes: 25,
     check: {
-      hidden: false,
-      files: ["evals/tests/acceptance/eventseite.test.ts"],
+      hidden: true,
     },
   },
   {
     id: "vorstandsseite",
-    size: "M",
+    size: "L",
     start: "tests-startzustand",
     minutes: 25,
     check: {
@@ -47,7 +46,7 @@ export const TASKS: EvalTask[] = [
   },
   {
     id: "rotation",
-    size: "S",
+    size: "M",
     start: "tests-startzustand",
     minutes: 15,
     check: {

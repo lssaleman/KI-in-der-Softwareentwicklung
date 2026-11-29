@@ -123,3 +123,42 @@ describe("BoardService – Acceptance Tests", () => {
     await expect(getBoardMembers()).rejects.toThrow("Database error");
   });
 });
+
+// Migration Validation
+describe("Vorstandsseite Migration Validation", () => {
+  it("sollte mindestens eine Migration-Datei für die board_members-Tabelle erstellen", () => {
+    const { readdirSync, existsSync, readFileSync } = require("node:fs");
+    const { join } = require("node:path");
+    const migrationsDir = join(process.cwd(), "supabase", "migrations");
+    
+    expect(existsSync(migrationsDir)).toBe(true);
+    
+    const files = readdirSync(migrationsDir);
+    const boardMigrations = files.filter((file: string) => {
+      if (!file.endsWith(".sql")) return false;
+      const content = readFileSync(join(migrationsDir, file), "utf-8");
+      return content.toLowerCase().includes("create table") && 
+             content.toLowerCase().includes("board_members");
+    });
+    
+    expect(boardMigrations.length).toBeGreaterThan(0);
+  });
+
+  it("sollte eine seed.sql Datei mit mindestens 5 Beispieldatensätzen erstellen", () => {
+    const { existsSync, readFileSync } = require("node:fs");
+    const { join } = require("node:path");
+    const seedFile = join(process.cwd(), "supabase", "seed.sql");
+    
+    expect(existsSync(seedFile)).toBe(true);
+    
+    const seedContent = readFileSync(seedFile, "utf-8");
+    const lowerContent = seedContent.toLowerCase();
+    
+    expect(lowerContent).toContain("insert");
+    expect(lowerContent).toContain("board_members");
+    
+    const matches = seedContent.match(/INSERT INTO.*board_members/gi);
+    expect(matches).toBeTruthy();
+    expect(matches!.length).toBeGreaterThanOrEqual(5);
+  });
+});
