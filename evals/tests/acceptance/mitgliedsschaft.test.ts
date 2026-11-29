@@ -1,96 +1,150 @@
-
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { validateMembershipForm } from "@/app/utils/membership";
 
-describe("Mitgliedschaft Formular", () => {
-  let membershipForm: any;
-
+describe("Mitgliedschaftsformular - Validierung", () => {
   beforeEach(() => {
-    membershipForm = {
-      render: vi.fn(),
-      validate: vi.fn(),
-      submit: vi.fn(),
-      showSuccessMessage: vi.fn(),
-      showErrorMessage: vi.fn(),
-    };
+    vi.clearAllMocks();
   });
 
-  it("sollte die Mitgliedschaftsseite anzeigen", () => {
-    membershipForm.render();
+  describe("validateMembershipForm", () => {
+    it("sollte gültige Formulardaten akzeptieren", () => {
+      const validData = {
+        firstName: "Max",
+        lastName: "Mustermann",
+        email: "max@example.com",
+        membershipType: "Standard",
+        acceptedTerms: true,
+      };
 
-    expect(membershipForm.render).toHaveBeenCalled();
-  });
+      const result = validateMembershipForm(validData);
 
-  it("sollte gültige Formulardaten akzeptieren", () => {
-    const data = {
-      firstName: "Max",
-      lastName: "Mustermann",
-      email: "max@example.com",
-      membershipType: "Standard",
-      acceptedTerms: true,
-    };
+      expect(result).toBe(true);
+    });
 
-    membershipForm.validate.mockReturnValue(true);
+    it("sollte fehlenden Vornamen ablehnen", () => {
+      const invalidData = {
+        firstName: "",
+        lastName: "Mustermann",
+        email: "max@example.com",
+        membershipType: "Standard",
+        acceptedTerms: true,
+      };
 
-    expect(membershipForm.validate(data)).toBe(true);
-  });
+      const result = validateMembershipForm(invalidData);
 
-  it("sollte fehlende Pflichtfelder erkennen", () => {
-    const data = {
-      firstName: "",
-      lastName: "",
-      email: "",
-      membershipType: "",
-      acceptedTerms: false,
-    };
+      expect(result).toBe(false);
+    });
 
-    membershipForm.validate.mockReturnValue(false);
+    it("sollte fehlenden Nachnamen ablehnen", () => {
+      const invalidData = {
+        firstName: "Max",
+        lastName: "",
+        email: "max@example.com",
+        membershipType: "Standard",
+        acceptedTerms: true,
+      };
 
-    expect(membershipForm.validate(data)).toBe(false);
-  });
+      const result = validateMembershipForm(invalidData);
 
-  it("sollte ungültige E-Mail-Adressen ablehnen", () => {
-    const data = {
-      firstName: "Max",
-      lastName: "Mustermann",
-      email: "ungueltige-email",
-      membershipType: "Standard",
-      acceptedTerms: true,
-    };
+      expect(result).toBe(false);
+    });
 
-    membershipForm.validate.mockReturnValue(false);
+    it("sollte fehlende E-Mail ablehnen", () => {
+      const invalidData = {
+        firstName: "Max",
+        lastName: "Mustermann",
+        email: "",
+        membershipType: "Standard",
+        acceptedTerms: true,
+      };
 
-    expect(membershipForm.validate(data)).toBe(false);
-  });
+      const result = validateMembershipForm(invalidData);
 
-  it("sollte das Formular bei gültigen Daten absenden", async () => {
-    const data = {
-      firstName: "Max",
-      lastName: "Mustermann",
-      email: "max@example.com",
-      membershipType: "Standard",
-      acceptedTerms: true,
-    };
+      expect(result).toBe(false);
+    });
 
-    membershipForm.submit.mockResolvedValue(undefined);
+    it("sollte ungültiges E-Mail-Format ablehnen", () => {
+      const invalidData = {
+        firstName: "Max",
+        lastName: "Mustermann",
+        email: "keine-email",
+        membershipType: "Standard",
+        acceptedTerms: true,
+      };
 
-    await membershipForm.submit(data);
+      const result = validateMembershipForm(invalidData);
 
-    expect(membershipForm.submit).toHaveBeenCalledWith(data);
-  });
+      expect(result).toBe(false);
+    });
 
-  it("sollte nach erfolgreicher Anmeldung eine Erfolgsmeldung anzeigen", () => {
-    membershipForm.showSuccessMessage();
+    it("sollte E-Mail ohne @ ablehnen", () => {
+      const invalidData = {
+        firstName: "Max",
+        lastName: "Mustermann",
+        email: "testexample.com",
+        membershipType: "Standard",
+        acceptedTerms: true,
+      };
 
-    expect(
-      membershipForm.showSuccessMessage
-    ).toHaveBeenCalled();
-  });
+      const result = validateMembershipForm(invalidData);
 
-  it("sollte bei einem Fehler eine Fehlermeldung anzeigen", () => {
-    membershipForm.showErrorMessage("Anmeldung fehlgeschlagen");
+      expect(result).toBe(false);
+    });
 
-    expect(
-      membershipForm.showErrorMessage
-    ).toHaveBeenCalledWith("Anmeldung fehlgeschlagen");
+    it("sollte fehlenden Mitgliedschaftstyp ablehnen", () => {
+      const invalidData = {
+        firstName: "Max",
+        lastName: "Mustermann",
+        email: "max@example.com",
+        membershipType: "",
+        acceptedTerms: true,
+      };
+
+      const result = validateMembershipForm(invalidData);
+
+      expect(result).toBe(false);
+    });
+
+    it("sollte nicht akzeptierte Teilnahmebedingungen ablehnen", () => {
+      const invalidData = {
+        firstName: "Max",
+        lastName: "Mustermann",
+        email: "max@example.com",
+        membershipType: "Standard",
+        acceptedTerms: false,
+      };
+
+      const result = validateMembershipForm(invalidData);
+
+      expect(result).toBe(false);
+    });
+
+    it("sollte mehrere Fehler gleichzeitig erkennen", () => {
+      const invalidData = {
+        firstName: "",
+        lastName: "",
+        email: "ungueltig",
+        membershipType: "",
+        acceptedTerms: false,
+      };
+
+      const result = validateMembershipForm(invalidData);
+
+      expect(result).toBe(false);
+    });
+
+    it("sollte gültige E-Mail mit Subdomain akzeptieren", () => {
+      const validData = {
+        firstName: "Max",
+        lastName: "Mustermann",
+        email: "max@sub.example.com",
+        membershipType: "Premium",
+        acceptedTerms: true,
+      };
+
+      const result = validateMembershipForm(validData);
+
+      expect(result).toBe(true);
+    });
   });
 });

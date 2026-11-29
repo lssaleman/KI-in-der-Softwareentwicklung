@@ -25,12 +25,18 @@ Das Formular soll folgende Felder enthalten:
 - Nach erfolgreicher Übermittlung soll eine Bestätigung erscheinen.
 - Bei einem Übermittlungsfehler soll eine entsprechende Fehlermeldung angezeigt werden.
 
-## Methodendeklarationen
+## Dateipfade
 
-Implementiere die folgenden Methoden:
+- **Validierungslogik:** `app/utils/membership.ts`
+- **Seite:** `app/(routes)/mitgliedschaft/page.tsx`
+- **Komponente:** `app/components/MitgliedschaftFormular.tsx`
+
+## Methodendeklaration
+
+Implementiere die Validierungsfunktion in `app/utils/membership.ts`:
 
 ```typescript
-interface MembershipFormData {
+export interface MembershipFormData {
   firstName: string;
   lastName: string;
   email: string;
@@ -38,24 +44,14 @@ interface MembershipFormData {
   acceptedTerms: boolean;
 }
 
-interface MembershipForm {
-  render(): void;
-  validate(data: MembershipFormData): boolean;
-  submit(data: MembershipFormData): Promise<void>;
-  showSuccessMessage(): void;
-  showErrorMessage(message: string): void;
-}
+export function validateMembershipForm(data: MembershipFormData): boolean;
 ```
+
+Die Funktion soll `true` zurückgeben, wenn:
+- Alle Pflichtfelder (firstName, lastName, email, membershipType) ausgefüllt sind
+- Die E-Mail ein gültiges Format hat (enthält `@` und Domain)
+- `acceptedTerms` den Wert `true` hat
 
 ## Acceptance Tests mit Vitest
 
-Erstelle Acceptance Tests mit Vitest, die das tatsächliche Verhalten des Mitgliedschaftsformulars überprüfen.
-
-Folgende Tests müssen enthalten sein:
-
-1. Die Mitgliedschaftsseite wird korrekt angezeigt.
-2. Das Formular wird mit allen erforderlichen Feldern angezeigt.
-3. Fehlende Pflichtfelder werden erkannt.
-4. Ungültige E-Mail-Adressen werden abgelehnt.
-5. Eine nicht akzeptierte Teilnahmebedingung verhindert das Absenden.
-6. Gültige Formulardaten können erfolgreich
+Die Acceptance Tests prüfen die `validateMembershipForm`-Funktion.
