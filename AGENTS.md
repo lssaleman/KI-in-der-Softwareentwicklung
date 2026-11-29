@@ -57,7 +57,7 @@ ESLint, Prettier, Vitest and Lighthouse.
 | `app/services/`   | Service logic for views and components, e.g. loading data via `lib/supabase.ts`.          |
 | `app/utils/`      | Logic, types and helper functions (camelCase).                                            |
 | `lib/data/`       | Sample data as constants, kept separate from logic.                                       |
-| `lib/supabase.ts` | The only place where the Supabase client is created.                                      |
+| `lib/supabase/supabase.ts` | The only place where the Supabase client is created.                                      |
 | `supabase/`       | Local Supabase setup (config, migrations). Local only, never a hosted project.            |
 | `public/`         | Static files, only those whose licence permits use (see "Assets").                        |
 | `ASSETS.md`       | Source and licence of every file in `public/` (see "Assets").                             |

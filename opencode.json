@@ -7,6 +7,9 @@
     }
   },
   "permission": {
+    "read": {
+      "*.env.demo.example": "allow"
+    },
     "edit": {
       "*.test.ts": "deny",
       "*.test.tsx": "deny",
@@ -26,6 +29,8 @@
       "*package.json": "ask",
       "*package-lock.json": "ask",
       "*vitest.config.ts": "deny",
+      "vitest.acceptance.config.ts": "deny",
+      "scripts/*": "deny",
       "*vitest.setup.ts": "deny",
       "*agent-logs/verification-logs/*-logs/*": "deny",
       "*agent-logs/performance-logs/*": "deny",
@@ -37,6 +42,7 @@
       "ls *": "allow",
       "pwd": "allow",
       "cat *": "allow",
+      "mkdir *": "allow", 
       "head *": "allow",
       "tail *": "allow",
       "wc *": "allow",
@@ -44,20 +50,20 @@
       "rg *": "allow",
       "date": "allow",
       "date *": "allow",
-      "mkdir *": "allow",
       "git status*": "allow",
       "git diff*": "allow",
       "git log*": "allow",
+      "npx vitest*": "deny",
+      "npx tsc*": "deny",
       "npm run verify*": "allow",
       "npm run perf*": "allow",
-      "npx tsc*": "deny",
+      "npm run format*": "allow", 
+      "npm run test*": "allow", 
       "npx eslint*": "deny",
       "npx prettier*": "deny",
       "npm run lint*": "deny",
-      "npm run format*": "deny",
       "npm run build*": "deny",
       "npm test*": "deny",
-      "npx vitest*": "deny",
       "git commit*": "deny",
       "git push*": "deny",
       "rm -rf*": "deny",
@@ -68,6 +74,15 @@
     "webfetch": "ask",
     "websearch": "ask",
     "external_directory": "deny"
+  },
+  "mcp": {
+    "servers": {
+      "supabase": {
+        "type": "remote",
+        "enabled": false,
+        "url": "https://mcp.supabase.com/mcp?project_ref=yikbqfcpohgitejypbzw&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"
+      }
+    }
   },
   "tools": {
     "accessibility_audit": true,
