@@ -9,9 +9,8 @@ import {
   stopSponsorRotation,
   pauseSponsorRotation,
   resumeSponsorRotation,
+  Sponsor,
 } from "@/app/utils/sponsoren";
-
-import type { Sponsor } from "@/app/lib/data/sponsoren";
 
 const sponsors: Sponsor[] = [
   { name: "A", logo: "/a.png", website: "https://a.de" },
