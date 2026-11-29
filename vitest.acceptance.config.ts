@@ -11,6 +11,9 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 const demo = loadDemoEnv(root)
 
 export default defineConfig({
+  resolve: {
+    tsconfigPaths: true,
+  },
   envDir: 'tests/acceptance',
   test: {
     include: ['tests/acceptance/**/*.test.ts'],

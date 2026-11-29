@@ -73,6 +73,9 @@ Rules:
   `app/services/` and `app/utils/`.
 - Only create new folders if they fit this structure. If you need to deviate, ask.
 
+## Supabase-Anbindung
+Die Supabase-URL und den Key erhältst du über die Umgebungsvariablen `VITE_SUPABASE_URL` und `VITE_SUPABASE_PUBLISHABLE_KEY`. Der Supabase-Client ist bereits in `lib/supabase/supabase.ts` konfiguriert. Lies NICHT `.env.demo` oder andere `.env*`-Dateien – sie sind für dich nicht zugänglich.
+
 ## Code Conventions
 
 ### Language

@@ -8,7 +8,8 @@
   },
   "permission": {
     "read": {
-      "*.env.demo.example": "allow"
+      "*.env.demo.example": "allow",
+      "evals/*": "deny"
     },
     "edit": {
       "*.test.ts": "deny",
@@ -25,7 +26,7 @@
       "*eslint.config.*": "deny",
       "*.prettierrc*": "deny",
       "*.prettierignore": "deny",
-      "*next.config.*": "ask",
+      "*next.config.*": "deny",
       "*package.json": "ask",
       "*package-lock.json": "ask",
       "*vitest.config.ts": "deny",
@@ -34,7 +35,7 @@
       "*vitest.setup.ts": "deny",
       "*agent-logs/verification-logs/*-logs/*": "deny",
       "*agent-logs/performance-logs/*": "deny",
-      "*agent-logs/client-requests/*": "ask"
+      "*agent-logs/client-requests/*": "allow"
     },
     "bash": {
       "*": "ask",
