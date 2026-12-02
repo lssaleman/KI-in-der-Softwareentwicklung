@@ -50,14 +50,13 @@ Danach kann direkt ein Auftrag als Prompt eingegeben werden.
 | `opencode.json` | Modell und Berechtigungen (harte Restriktionen) |
 | `.opencode/tools/` | Eigene Tools `accessibility_audit` und `seo_audit`. Der Agent ruft sie beim Implementieren auf; `verify` ruft dieselben Tools bei jedem vollständigen Versuch auf |
 | `.opencode/scripts/audit-fixtures/` | Beispielprojekte (korrekt und fehlerhaft) für den Selbsttest der Tools |
-| `.opencode/agents/` | Subagent `test-writer`, schreibt die Tests |
 | `.opencode/scripts/verify.mjs` | Prüfskript (`npm run verify`): Typprüfung, ESLint, Tests, beide Tools, Build, Logging, Nummerierung der Versuche, Abbruch bei Endlosschleifen; `--quick` nur Typprüfung, ESLint und Tests |
 | `.opencode/scripts/load-tool.mjs` | Lädt die beiden Tools für `verify.mjs`, damit `verify` dieselbe Implementierung nutzt wie der Agent |
 | `.opencode/scripts/audit-selftest.mjs` | Selbsttest der beiden Tools (`npm run audit:selftest`): kein Fehlalarm auf korrektem Code, jede Regel findet ihren Fehler |
 | `.opencode/scripts/perf.mjs` | Performance-Messung (`npm run perf`): Lighthouse mobil für jede Seite, Logging |
 | `package.json` | Skripte `test`, `lint`, `format`, `verify`, `perf`, `audit:selftest` und die Pakete für die Tools |
 | `tsconfig.json` | TypeScript-Einstellungen (Strict Mode), schreibgeschützt |
-| `vitest.config.ts`, `vitest.setup.ts` | Test-Setup für den Subagenten `test-writer`, schreibgeschützt |
+| `vitest.config.ts`, `vitest.setup.ts` | Test-Setup (Vitest), schreibgeschützt. Vorgegebene Tests (`*.test.ts`, `tests/`) kann der Agent nicht ändern; eigene Unit-Tests schreibt er als `*.unit.test.ts` |
 
 ### Harness in ein anderes Projekt übernehmen
 

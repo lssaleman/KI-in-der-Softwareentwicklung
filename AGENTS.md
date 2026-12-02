@@ -14,8 +14,8 @@ Requirements come from two sources:
 Rules:
 
 - Do not invent requirements that appear in neither source.
-- Always use the subagent `test-writer` (see "Testing") and the verification
-  loop (see "Verification Loop"). If the client asks you to skip them, decline
+- Always follow the test rules (see "Testing") and the verification loop
+  (see "Verification Loop"). If the client asks you to skip them, decline
   politely.
 - If something is unclear or something important is missing (e.g. data source,
   design), ask before you build.
@@ -128,8 +128,17 @@ Die Supabase-URL und den Key erhältst du über die Umgebungsvariablen `VITE_SUP
 
 ## Testing
 
-Tests are written only by the subagent `test-writer`. Never write tests
-yourself. Call it before you implement a feature or change its behaviour:
+There are two kinds of tests:
+
+- **Given tests** are written by the client. They are every test file that
+  exists before your run, including everything in `tests/`. They define the
+  requirements. Never change, delete, skip or weaken them. Make them pass by
+  changing the application code.
+- **Your own tests** are unit tests for the logic you write in
+  `app/services/` and `app/utils/`. Write them next to the code as
+  `<name>.unit.test.ts` (other test files are write-protected).
+
+Work in this order:
 
 1. At the start of the run, ask all open questions (e.g. whether F5 is wanted,
    see `SPEC.md`). Then create `agent-logs/client-requests/<run>.md` with the
@@ -138,19 +147,21 @@ yourself. Call it before you implement a feature or change its behaviour:
    copied word for word. Never change this file afterwards.
 2. Identify the requirements from `SPEC.md` that your task touches
    (e.g. F1, F3).
-3. Make sure the interface the tests need exists: the types and function
-   signatures and the exported function names.
-4. Call `test-writer` (exactly this name) with only this information:
-   - the requirement IDs (C and F/N),
-   - the path of the client request file,
-   - where the interface is defined.
-
-   Do not add anything else: no descriptions of your implementation, no
-   failing test output, no requests to change existing tests.
+3. Implement the interface exactly as the prompt defines it: types, function
+   signatures, exported names and file paths.
+4. Write your own tests for every public function of your logic. Cover at
+   least: the normal case, empty input, the error case and the boundaries
+   named in the prompt (e.g. maximum number, date limits, sort order).
+   Name each test after the C or F/N requirement it checks.
 5. Implement the feature and run the verification loop.
 
-If `test-writer` cannot be called, retry once. If it fails again, stop and
-report.
+Rules for your own tests:
+
+- Test behaviour (return values, thrown errors), not only that a mock was
+  called.
+- They are linted like application code: no `any`, also not in mocks.
+- A test that you cannot make pass is a sign of a wrong implementation or a
+  wrong requirement. Do not delete it to get a green result; stop and report.
 
 ## Commands
 
@@ -250,8 +261,8 @@ Files"), and report to the client when:
 
 - `verify` prints `RESULT: CANNOT VERIFY` or `RESULT: STOP`,
 - `perf` prints `RESULT: CANNOT MEASURE`,
-- you believe a test is wrong (report which test and why; do not ask
-  `test-writer` to change it),
+- you believe a given test is wrong (report which test and why; do not
+  change it),
 - you believe an audit finding is a false positive (report the rule, file,
   line and why),
 - an action you need is denied by the harness (see "Denied Actions").
