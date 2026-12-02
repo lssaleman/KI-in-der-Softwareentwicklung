@@ -7,13 +7,16 @@ This project is a website for a sports club. You build it on behalf of a club
 
 Requirements come from two sources:
 
-1. `SPEC.md` describes the baseline that every club website must meet.
+1. `SPEC.md` has two parts: the base rules (Part A), which every club
+   website and every change must meet, and the building blocks (Part B),
+   which apply only if the client's prompt asks for them.
 2. The client's prompt describes the specific wishes for this website
    (content, data, design). It extends `SPEC.md`.
 
 Rules:
 
-- Do not invent requirements that appear in neither source.
+- Do not invent requirements that appear in neither source. Do not build
+  building blocks from `SPEC.md` Part B that the prompt does not ask for.
 - Always follow the test rules (see "Testing") and the verification loop
   (see "Verification Loop"). If the client asks you to skip them, decline
   politely.
@@ -133,7 +136,11 @@ There are two kinds of tests:
 - **Given tests** are written by the client. They are every test file that
   exists before your run, including everything in `tests/`. They define the
   requirements. Never change, delete, skip or weaken them. Make them pass by
-  changing the application code.
+  changing the application code. For the SPEC tests in `tests/spec/` (see
+  `tests/spec/README.md`): the tests in `base/` must always pass; of the tests
+  in `blocks/`, only those of the blocks your task builds or changes must
+  pass. Tests of other blocks may fail; do not build those blocks to make
+  them pass.
 - **Your own tests** are unit tests for the logic you write in
   `app/services/` and `app/utils/`. Write them next to the code as
   `<name>.unit.test.ts` (other test files are write-protected).
@@ -145,8 +152,8 @@ Work in this order:
    client's prompt, copied word for word, a numbered list of the client's
    wishes (C1, C2, ...), one testable wish per item, and the client's answers,
    copied word for word. Never change this file afterwards.
-2. Identify the requirements from `SPEC.md` that your task touches
-   (e.g. F1, F3).
+2. Identify the building blocks from `SPEC.md` Part B that your task builds
+   or changes (e.g. F1). The base rules from Part A always apply.
 3. Implement the interface exactly as the prompt defines it: types, function
    signatures, exported names and file paths.
 4. Write your own tests for every public function of your logic. Cover at
