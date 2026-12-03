@@ -10,12 +10,14 @@ The agent never changes them (write-protected in `opencode.json`).
 
 ## Running
 
-From the project root (about 3 seconds, no browser, no server, no database):
+`verify` runs `base/` in every check. The agent runs `blocks/<id>` for the
+blocks it builds. From the project root (about 3 seconds, no browser, no
+server, no database):
 
 ```bash
-npx vitest run --config tests/spec/vitest.config.ts               # all
-npx vitest run --config tests/spec/vitest.config.ts base          # base rules
-npx vitest run --config tests/spec/vitest.config.ts blocks/f1     # one block
+npx vitest run --config .opencode/spec-tests/vitest.config.ts               # all
+npx vitest run --config .opencode/spec-tests/vitest.config.ts base          # base rules
+npx vitest run --config .opencode/spec-tests/vitest.config.ts blocks/f1     # one block
 ```
 
 ## How the tests work

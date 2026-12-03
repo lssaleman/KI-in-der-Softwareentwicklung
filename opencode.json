@@ -59,6 +59,7 @@
       "git diff*": "allow",
       "git log*": "allow",
       "npx vitest*": "deny",
+      "npx vitest run --config .opencode/spec-tests/vitest.config.ts blocks/*": "allow",
       "npx tsc*": "deny",
       "npm run verify*": "allow",
       "npm run perf*": "allow",

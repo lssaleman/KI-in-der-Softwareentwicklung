@@ -136,11 +136,15 @@ There are two kinds of tests:
 - **Given tests** are written by the client. They are every test file that
   exists before your run, including everything in `tests/`. They define the
   requirements. Never change, delete, skip or weaken them. Make them pass by
-  changing the application code. For the SPEC tests in `tests/spec/` (see
-  `tests/spec/README.md`): the tests in `base/` must always pass; of the tests
-  in `blocks/`, only those of the blocks your task builds or changes must
-  pass. Tests of other blocks may fail; do not build those blocks to make
-  them pass.
+  changing the application code.
+- **SPEC tests** in `.opencode/spec-tests/` are given tests for `SPEC.md`
+  (see `.opencode/spec-tests/README.md`):
+  - `base/` checks the base rules (Part A). They must always pass. `verify`
+    runs them in every check; you do not run them yourself.
+  - `blocks/` checks the building blocks (Part B). Run the tests of every
+    block your task builds or changes and make them pass, e.g. for F1:
+    `npx vitest run --config .opencode/spec-tests/vitest.config.ts blocks/f1`.
+    Do not run the tests of other blocks; they may fail.
 - **Your own tests** are unit tests for the logic you write in
   `app/services/` and `app/utils/`. Write them next to the code as
   `<name>.unit.test.ts` (other test files are write-protected).
@@ -153,7 +157,8 @@ Work in this order:
    wishes (C1, C2, ...), one testable wish per item, and the client's answers,
    copied word for word. Never change this file afterwards.
 2. Identify the building blocks from `SPEC.md` Part B that your task builds
-   or changes (e.g. F1). The base rules from Part A always apply.
+   or changes (e.g. F1) and write them into the client request file. The
+   base rules from Part A always apply.
 3. Implement the interface exactly as the prompt defines it: types, function
    signatures, exported names and file paths.
 4. Write your own tests for every public function of your logic. Cover at
@@ -178,14 +183,16 @@ name for every command and every log file of the run.
 
 | Command | What it does |
 |---|---|
-| `npm run verify -- <run> --quick` | Type check, lint and tests. Use it while implementing. Not counted as an attempt. |
-| `npm run verify -- <run>` | One full **attempt**: type check, lint, tests, both audits on `app`, then the production build. Numbered and logged. |
+| `npm run verify -- <run> --quick` | Type check, lint, tests and SPEC base rules. Use it while implementing. Not counted as an attempt. |
+| `npm run verify -- <run>` | One full **attempt**: type check, lint, tests, SPEC base rules, both audits on `app`, then the production build. Numbered and logged. |
+| `npx vitest run --config .opencode/spec-tests/vitest.config.ts blocks/<id>` | SPEC tests of one building block, e.g. `blocks/f1`. Only for the blocks your task builds or changes. |
 | `npm run perf -- <run>` | Lighthouse measurement (`SPEC.md` N5) of the build from the last passed attempt. |
 | `npm run dev` | Dev server. Only on request; it keeps running. |
 
 Always write the `--` before `<run>`. Do not run `tsc`, `eslint`, `prettier`,
 `vitest`, `npm test`, `npm run build`, `npm run lint` or `npm run format`
-yourself; they are blocked. `verify` runs them for you.
+yourself; they are blocked. `verify` runs them for you. The only `vitest`
+command you may run is the one for the SPEC block tests above.
 
 ### Audit Tools
 
@@ -213,9 +220,11 @@ attributes or texts just to satisfy the tool). Stop and report it (see
 2. Run `npm run verify -- <run> --quick` and fix what fails.
 3. Call `accessibility_audit` and `seo_audit` for the files you changed and fix
    the blocking findings.
-4. Repeat 1–3 until the feature is complete.
-5. Run the full attempt `npm run verify -- <run>`.
-6. Append the attempt to the verification summary (see "Log Files"), right
+4. Run the SPEC tests of the blocks you build (see "Commands") and fix what
+   fails.
+5. Repeat 1–4 until the feature is complete.
+6. Run the full attempt `npm run verify -- <run>`.
+7. Append the attempt to the verification summary (see "Log Files"), right
    after every full attempt, so the summary is complete even if the step
    limit stops you.
 
@@ -282,7 +291,7 @@ In the report, state which check fails, what you tried, the probable cause
 | File | Written by | When |
 |------|------------|------|
 | `agent-logs/client-requests/<run>.md` | you | start of the run |
-| `agent-logs/verification-logs/{syntax,lint,test,audit,build,attempt}-logs/<run>.log` | `npm run verify` | every check; never write these yourself |
+| `agent-logs/verification-logs/{syntax,lint,test,spec,audit,build,attempt}-logs/<run>.log` | `npm run verify` | every check; never write these yourself |
 | `agent-logs/verification-logs/<run>.md` | you | after every full attempt |
 | `agent-logs/performance-logs/<run>.log` and `<run>/` | `npm run perf` | every measurement; never write these yourself |
 | `agent-logs/development-logs/<run>.md` | you | end of the run |

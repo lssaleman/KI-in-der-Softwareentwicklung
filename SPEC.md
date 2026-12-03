@@ -30,8 +30,8 @@ N = non-functional) do not change with the part.
 
 | Part | Applies | Given tests |
 |------|---------|-------------|
-| **A: Base rules** (section 4) | Always: to every club website and to every change, whatever the task is. A change must never break a base rule. | `tests/spec/base/` – must always pass. |
-| **B: Building blocks** (section 5) | Only if the client's prompt asks to build or change this block. Blocks the prompt does not ask for are not built. | `tests/spec/blocks/` – only the tests of the blocks the task builds or changes must pass. Tests of other blocks may fail. |
+| **A: Base rules** (section 4) | Always: to every club website and to every change, whatever the task is. A change must never break a base rule. | `.opencode/spec-tests/base/` – must always pass; `verify` runs them. |
+| **B: Building blocks** (section 5) | Only if the client's prompt asks to build or change this block. Blocks the prompt does not ask for are not built. | `.opencode/spec-tests/blocks/` – only the tests of the blocks the task builds or changes must pass. Tests of other blocks may fail. |
 
 Some criteria cannot be checked by tests in code. They are checked by the
 tools `accessibility_audit` and `seo_audit`, by `npm run perf` (N5), or in a

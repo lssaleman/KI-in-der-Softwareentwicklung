@@ -47,7 +47,7 @@ Danach kann direkt ein Auftrag als Prompt eingegeben werden.
 |---|---|
 | `AGENTS.md` | Regeln und Arbeitsweise des Agenten |
 | `SPEC.md` | Spezifikation der Vereinswebseite in zwei Teilen: Grundregeln (Teil A, gelten immer) und Bausteine (Teil B, gelten nur, wenn der Auftrag sie verlangt) |
-| `tests/spec/` | Vorgegebene Tests zur SPEC: `base/` für die Grundregeln (immer grün), `blocks/` für die Bausteine (nur für die Bausteine des Auftrags); Konventionen in `tests/spec/README.md`, schreibgeschützt |
+| `.opencode/spec-tests/` | Vorgegebene Tests zur SPEC ohne Browser: `base/` für die Grundregeln (laufen in `verify`, immer grün), `blocks/` für die Bausteine (der Agent führt sie für die Bausteine seines Auftrags aus); Konventionen in `.opencode/spec-tests/README.md` |
 | `opencode.json` | Modell und Berechtigungen (harte Restriktionen) |
 | `.opencode/tools/` | Eigene Tools `accessibility_audit` und `seo_audit`. Der Agent ruft sie beim Implementieren auf; `verify` ruft dieselben Tools bei jedem vollständigen Versuch auf |
 | `.opencode/scripts/audit-fixtures/` | Beispielprojekte (korrekt und fehlerhaft) für den Selbsttest der Tools |
