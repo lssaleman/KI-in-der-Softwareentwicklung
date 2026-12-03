@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TopBar from "@/app/components/TopBar";
 import Footer from "@/app/components/Footer";
+import SponsorenListe from "@/app/components/SponsorenListe";
 import { VEREIN } from "@/lib/data/verein";
 
 export const metadata: Metadata = {
@@ -62,6 +63,7 @@ export default function ImpressumPage() {
             </p>
           </section>
         </div>
+        <SponsorenListe />
       </main>
       <Footer />
     </>

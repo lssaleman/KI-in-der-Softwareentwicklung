@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const MENU_LINKS = [
   { label: "Der Verein", href: "https://example.com", external: true },
@@ -10,6 +13,8 @@ const MENU_LINKS = [
 ];
 
 export default function TopBar() {
+  const pathname = usePathname();
+
   return (
     <header className="bg-green-700 text-white sticky top-0 z-50 shadow-md">
       <nav
@@ -18,6 +23,7 @@ export default function TopBar() {
       >
           <Link
             href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
             className="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-white rounded-lg"
           >
           <Image
