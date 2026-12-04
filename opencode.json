@@ -14,6 +14,10 @@
     "edit": {
       "*.test.ts": "deny",
       "*.test.tsx": "deny",
+      "*.unit.test.ts": "allow",
+      "*.unit.test.tsx": "allow",
+      "tests/*": "deny",
+      "*/tests/*": "deny",
       "*AGENTS.md": "deny",
       "*SPEC.md": "deny",
       "*opencode.json": "deny",
@@ -55,6 +59,7 @@
       "git diff*": "allow",
       "git log*": "allow",
       "npx vitest*": "deny",
+      "npx vitest run --config .opencode/spec-tests/vitest.config.ts blocks/*": "allow",
       "npx tsc*": "deny",
       "npm run verify*": "allow",
       "npm run perf*": "allow",

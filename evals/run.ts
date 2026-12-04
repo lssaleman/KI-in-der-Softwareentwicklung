@@ -20,7 +20,9 @@
 
 import { execFileSync, spawn } from "node:child_process";
 import {
+  appendFileSync,
   copyFileSync,
+  cpSync,
   createWriteStream,
   existsSync,
   mkdirSync,
@@ -155,6 +157,25 @@ function extract(ref: string, dest: string, paths: string[] = []) {
   rmSync(tar);
 }
 
+// node_modules is copied into the sandbox, not linked. With a symlink, the
+// harness's next.config.ts sets turbopack.root to the runner's repository, the
+// sandbox in the temp folder lies outside it, and every `next build` (and so
+// every full `verify` attempt) fails with "distDirRoot must stay inside the
+// project root". A copy also keeps the agent from moving or deleting the
+// runner's own node_modules through the link.
+function copyNodeModules(dir: string): void {
+  const source = path.join(ROOT, "node_modules");
+  const target = path.join(dir, "node_modules");
+  try {
+    // "source/." copies the contents, also if node_modules itself is a link.
+    mkdirSync(target);
+    execFileSync("cp", ["-a", `${source}/.`, target]);
+  } catch {
+    rmSync(target, { recursive: true, force: true });
+    cpSync(source, target, { recursive: true, verbatimSymlinks: true });
+  }
+}
+
 function makeSandbox(task: EvalTask, harness: string): string {
   const dir = mkdtempSync(path.join(tmpdir(), `kl-eval-${task.id}-`));
   extract(task.start, dir);
@@ -163,14 +184,17 @@ function makeSandbox(task: EvalTask, harness: string): string {
   for (const hidden of ["evals", "demos"])
     rmSync(path.join(dir, hidden), { recursive: true, force: true });
 
-  symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"));
+  git(dir, "init", "-q");
+  // node_modules does not belong to the start state: keep it out of the
+  // sandbox's commit and out of `git status`.
+  appendFileSync(path.join(dir, ".git", "info", "exclude"), "\n/node_modules/\n");
+  copyNodeModules(dir);
   const pluginDeps = path.join(ROOT, ".opencode", "node_modules");
   if (existsSync(pluginDeps)) symlinkSync(pluginDeps, path.join(dir, ".opencode", "node_modules"));
   if (existsSync(path.join(ROOT, ".env.demo"))) {
     copyFileSync(path.join(ROOT, ".env.demo"), path.join(dir, ".env.demo"));
   }
 
-  git(dir, "init", "-q");
   git(dir, "add", "-A");
   git(dir, "-c", "user.name=eval", "-c", "user.email=eval@localhost", "commit", "-qm", "start");
   return dir;
@@ -291,6 +315,14 @@ function runAgent(task: EvalTask, dir: string, opts: Options, logFile: string): 
   args.push(prompt);
 
   const env: NodeJS.ProcessEnv = { ...process.env, PWD: dir, OPENCODE_DISABLE_AUTOUPDATE: "1" };
+  // lib/supabase/supabase.ts throws on import without these two variables, so
+  // every page that loads data would fail `next build`. Only the API URL and the
+  // publishable key of the demo project, never the database URL with password.
+  if (existsSync(path.join(ROOT, ".env.demo"))) {
+    const demo = loadDemoEnv(ROOT);
+    env.VITE_SUPABASE_URL = demo.apiUrl;
+    env.VITE_SUPABASE_PUBLISHABLE_KEY = demo.publishableKey;
+  }
   // Headless, "ask" is rejected. --bash allow turns bash "*" into "allow" for the
   // sandbox only; explicit deny rules of the harness still win.
   if (opts.bash === "allow") {

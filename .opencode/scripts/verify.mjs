@@ -8,18 +8,21 @@
 // Full attempt:
 //   1. type check            npx --no-install tsc --noEmit        ┐
 //   2. lint                  npx --no-install eslint .            │ in parallel
-//   3. unit tests            npm test                             ┘
-//   4. accessibility audit   OpenCode tool .opencode/tools/accessibility_audit.ts
-//   5. SEO audit             OpenCode tool .opencode/tools/seo_audit.ts
-//   6. build                 npm run build (only if 1 and 3 passed)
+//   3. unit tests            npm test                             │
+//   4. SPEC base rules       .opencode/spec-tests/base            ┘
+//   5. accessibility audit   OpenCode tool .opencode/tools/accessibility_audit.ts
+//   6. SEO audit             OpenCode tool .opencode/tools/seo_audit.ts
+//   7. build                 npm run build (only if 1 and 3 passed)
 // The audits call the same OpenCode tools the agent uses (tool.execute), so
 // there is only one implementation of every rule.
-// Quick check: 1–3 only. While implementing, the agent calls the two tools
+// The SPEC base rules (SPEC.md Part A) always apply. The tests of the
+// building blocks (Part B) are run by the agent for the blocks it builds.
+// Quick check: 1–4 only. While implementing, the agent calls the two tools
 // itself. A quick check is not numbered and does not count as an attempt.
 // The run is only done after a full attempt passes.
 //
 // The full output of every check is appended to
-//   agent-logs/verification-logs/{syntax,lint,test,audit,build}-logs/<run>.log
+//   agent-logs/verification-logs/{syntax,lint,test,spec,audit,build}-logs/<run>.log
 // and every full attempt to
 //   agent-logs/verification-logs/attempt-logs/<run>.log
 // The agent only sees a short summary on stdout.
@@ -48,6 +51,8 @@ const MAX_SUMMARY_LINES = 25;
 const MAX_SAME_FAILURE = 3;
 const MAX_FAILED_IN_A_ROW = 5;
 const RUN_NAME = /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}_[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SPEC_TESTS_CONFIG = ".opencode/spec-tests/vitest.config.ts";
+const SPEC_TESTS_BASE = ".opencode/spec-tests/base/";
 
 const root = process.cwd();
 const logRoot = path.join(root, "agent-logs", "verification-logs");
@@ -173,7 +178,7 @@ if (!run || !RUN_NAME.test(run) || unknownFlags.length) {
     "USAGE: npm run verify -- <run> [--quick]\n" +
       "<run> must look like 2026-11-15_14-30_fussball-seite " +
       "(date, time, short description in lowercase with hyphens).\n" +
-      "--quick: type check, lint and tests only (not an attempt).",
+      "--quick: type check, lint, tests and SPEC base rules only (not an attempt).",
   );
 }
 
@@ -260,6 +265,15 @@ const commandChecks = [
     command: "npm test",
     pattern: /FAIL|✗|×|AssertionError|Expected|Received|Error:|Tests\s+\d/,
     precondition: () => (pkg?.scripts?.test ? null : 'package.json has no "test" script.'),
+  },
+  {
+    name: "SPEC base rules",
+    folder: "spec-logs",
+    command: `npx --no-install vitest run --config ${SPEC_TESTS_CONFIG} ${SPEC_TESTS_BASE}`,
+    pattern: /FAIL|AssertionError|^\s*- |Tests\s+\d/,
+    skip: () =>
+      existsSync(path.join(root, SPEC_TESTS_CONFIG)) ? null : `${SPEC_TESTS_CONFIG} is missing`,
+    precondition: () => (isInstalled("vitest") ? null : "Vitest is not installed in the project."),
   },
 ];
 

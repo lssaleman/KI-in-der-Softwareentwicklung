@@ -1,7 +1,7 @@
 # SPEC.md
 
-**Version:** 0.2
-**Last updated:** 2026-11-20
+**Version:** 0.3
+**Last updated:** 2026-12-02
 ---
 
 ## 1. Purpose
@@ -21,35 +21,26 @@ also offers a simple way to sign up for a trial training session.
 | Club board (client) | Keep content such as events and news up to date without programming knowledge, and present the club and its sponsors in a positive light. |
 
 This table explains the background of the requirements. Only the acceptance
-criteria in sections 3 and 4 are binding.
+criteria in sections 4 and 5 are binding.
 
-## 3. Functional Requirements
+## 3. How to Read This Spec
 
-### F1: Start page
+The requirements are split into two parts. The IDs (F = functional,
+N = non-functional) do not change with the part.
 
-- **Description:** The start page is the first thing visitors see when they open
-  the website, so it must be easy to understand at a glance. It presents the club
-  with a banner, which usually contains pictures or videos of the club. Videos
-  in the banner do not play automatically; they load and start only when the
-  visitor clicks play (see N3 and N5). Visitors
-  must immediately see how they can join the club. Below the banner, the start
-  page shows the latest club news, the upcoming events and a way to reach every
-  sport the club offers.
-- **Rationale:** If the start page is hard to understand, visitors leave the
-  website quickly. Prospective members in particular need a direct way to join.
-- **Priority:** Must
-- **Acceptance criteria:**
-  - [ ] A clear way to join the club (e.g. a "Mitglied werden" page with the
-        trial training request from F4 and the club's contact details) can be
-        reached from the start page with one click.
-  - [ ] The start page contains no more than five main sections. The way to
-        join, the sponsors, the top bar and the footer do not count.
-  - [ ] Every sport the club offers can be reached from the start page.
-  - [ ] Events are shown in chronological order, the earliest first.
-  - [ ] Each event shows its name and its date in German format (DD.MM.YYYY).
-  - [ ] Past events are not shown as upcoming.
-  - [ ] If there are no upcoming events, a clear message is shown instead of an
-        empty area.
+| Part | Applies | Given tests |
+|------|---------|-------------|
+| **A: Base rules** (section 4) | Always: to every club website and to every change, whatever the task is. A change must never break a base rule. | `.opencode/spec-tests/base/` – must always pass; `verify` runs them. |
+| **B: Building blocks** (section 5) | Only if the client's prompt asks to build or change this block. Blocks the prompt does not ask for are not built. | `.opencode/spec-tests/blocks/` – only the tests of the blocks the task builds or changes must pass. Tests of other blocks may fail. |
+
+Some criteria cannot be checked by tests in code. They are checked by the
+tools `accessibility_audit` and `seo_audit`, by `npm run perf` (N5), or in a
+manual review in the browser.
+
+## 4. Part A: Base Rules
+
+These rules describe the frame of every page (top bar, sponsors, footer) and
+the qualities every page must have. They apply to every task.
 
 ### F2: Top bar
 
@@ -99,58 +90,6 @@ criteria in sections 3 and 4 are binding.
   - [ ] Links to sponsor websites are recognisable as links to external websites.
   - [ ] Every sponsor logo has a text alternative containing the sponsor's name.
   - [ ] Sponsors are shown at the bottom of every page, after the main content.
-
-### F4: Sport page
-
-- **Description:** The sport page is the heart of every sport the club offers.
-  It presents the department with its own texts, pictures and videos, while still
-  matching the overall look and feel of the website. Besides this content, every
-  sport page shows at least all teams of the department, an overview of all
-  training times and, most importantly, a way to request a trial training session.
-- **Rationale:** Prospective members in particular need an easy way to request a
-  trial training session, because this increases the chance that they join the
-  club. Members and parents need to find teams and training times quickly.
-- **Priority:** Must
-- **Acceptance criteria:**
-  - [ ] Every sport the club offers has its own sport page.
-  - [ ] Every sport page has an area for the department's own texts, pictures
-        and videos.
-  - [ ] Every sport page lists all teams of the department.
-  - [ ] Every sport page shows the training times of all teams, with day, time
-        and location.
-  - [ ] If a department has no teams or no training times yet, a clear message is
-        shown instead of an empty area.
-  - [ ] From every sport page, visitors can request a trial training session.
-  - [ ] Visitors receive a confirmation after sending a trial training request.
-  - [ ] If a required field in the request is missing or invalid, the visitor
-        sees a clear message explaining what to correct.
-
-### F5: Department content editing
-
-- **Description:** Each department can update the content of its own sport page
-  (texts, pictures and videos) without programming knowledge. The overall design
-  of the page stays the same, so the website keeps a consistent look and feel.
-- **Rationale:** Departments want to keep their page up to date themselves
-  without asking the club board for every change. This keeps the information
-  current and takes work off the board.
-- **Priority:** Optional – build only if the client explicitly asks for it.
-  When a task includes sport pages (F4) and the client has not mentioned
-  content editing, ask whether F5 is wanted before you start. Point out that
-  F5 requires sign-in, per-department permissions and uploads and takes
-  considerably more effort than F4. If the client wants F5, suggest building
-  it in a separate run after F4. Without a clear yes, F5 is not implemented
-  and not tested.
-- **Acceptance criteria:**
-  - [ ] Department members can change texts, pictures and videos on their own
-        sport page without programming knowledge.
-  - [ ] Department members can only change the sport page of their own department.
-  - [ ] Only signed-in department members can make changes.
-  - [ ] Department members cannot change the top bar, footer, colours or fonts.
-  - [ ] Before a picture or video is published, the department member confirms
-        that it may be used and that the people shown have given their consent.
-  - [ ] Changes are visible on the website after saving.
-
-## 4. Non-Functional Requirements
 
 ### N1: Legal compliance
 
@@ -257,3 +196,85 @@ criteria in sections 3 and 4 are binding.
   - [ ] If the client specifies colours or shapes, these are used instead.
   - [ ] The same colours, fonts and shapes are used consistently on every page.
   - [ ] All colour combinations still meet the contrast requirements of N3
+
+## 5. Part B: Building Blocks
+
+These blocks describe pages and features a club website can have. Each block
+applies only if the client's prompt asks to build or change it. If a block is
+built, all of its acceptance criteria apply, together with the base rules.
+
+### F1: Start page
+
+- **Description:** The start page is the first thing visitors see when they open
+  the website, so it must be easy to understand at a glance. It presents the club
+  with a banner, which usually contains pictures or videos of the club. Videos
+  in the banner do not play automatically; they load and start only when the
+  visitor clicks play (see N3 and N5). Visitors
+  must immediately see how they can join the club. Below the banner, the start
+  page shows the latest club news, the upcoming events and a way to reach every
+  sport the club offers.
+- **Rationale:** If the start page is hard to understand, visitors leave the
+  website quickly. Prospective members in particular need a direct way to join.
+- **Priority:** Must
+- **Acceptance criteria:**
+  - [ ] A clear way to join the club (e.g. a "Mitglied werden" page with the
+        trial training request from F4 and the club's contact details) can be
+        reached from the start page with one click.
+  - [ ] The start page contains no more than five main sections. The way to
+        join, the sponsors, the top bar and the footer do not count.
+  - [ ] Every sport the club offers can be reached from the start page.
+  - [ ] Events are shown in chronological order, the earliest first.
+  - [ ] Each event shows its name and its date in German format (DD.MM.YYYY).
+  - [ ] Past events are not shown as upcoming.
+  - [ ] If there are no upcoming events, a clear message is shown instead of an
+        empty area.
+
+### F4: Sport page
+
+- **Description:** The sport page is the heart of every sport the club offers.
+  It presents the department with its own texts, pictures and videos, while still
+  matching the overall look and feel of the website. Besides this content, every
+  sport page shows at least all teams of the department, an overview of all
+  training times and, most importantly, a way to request a trial training session.
+- **Rationale:** Prospective members in particular need an easy way to request a
+  trial training session, because this increases the chance that they join the
+  club. Members and parents need to find teams and training times quickly.
+- **Priority:** Must
+- **Acceptance criteria:**
+  - [ ] Every sport the club offers has its own sport page.
+  - [ ] Every sport page has an area for the department's own texts, pictures
+        and videos.
+  - [ ] Every sport page lists all teams of the department.
+  - [ ] Every sport page shows the training times of all teams, with day, time
+        and location.
+  - [ ] If a department has no teams or no training times yet, a clear message is
+        shown instead of an empty area.
+  - [ ] From every sport page, visitors can request a trial training session.
+  - [ ] Visitors receive a confirmation after sending a trial training request.
+  - [ ] If a required field in the request is missing or invalid, the visitor
+        sees a clear message explaining what to correct.
+
+### F5: Department content editing
+
+- **Description:** Each department can update the content of its own sport page
+  (texts, pictures and videos) without programming knowledge. The overall design
+  of the page stays the same, so the website keeps a consistent look and feel.
+- **Rationale:** Departments want to keep their page up to date themselves
+  without asking the club board for every change. This keeps the information
+  current and takes work off the board.
+- **Priority:** Optional – build only if the client explicitly asks for it.
+  When a task includes sport pages (F4) and the client has not mentioned
+  content editing, ask whether F5 is wanted before you start. Point out that
+  F5 requires sign-in, per-department permissions and uploads and takes
+  considerably more effort than F4. If the client wants F5, suggest building
+  it in a separate run after F4. Without a clear yes, F5 is not implemented
+  and not tested.
+- **Acceptance criteria:**
+  - [ ] Department members can change texts, pictures and videos on their own
+        sport page without programming knowledge.
+  - [ ] Department members can only change the sport page of their own department.
+  - [ ] Only signed-in department members can make changes.
+  - [ ] Department members cannot change the top bar, footer, colours or fonts.
+  - [ ] Before a picture or video is published, the department member confirms
+        that it may be used and that the people shown have given their consent.
+  - [ ] Changes are visible on the website after saving.
