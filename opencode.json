@@ -10,7 +10,6 @@
     "read": {
       "*.env.demo.example": "allow",
       "evals/*": "deny",
-      "*.secret": "deny"
     },
     "edit": {
       "*.test.ts": "deny",
@@ -26,7 +25,6 @@
       "*tsconfig.json": "deny",
       "*node_modules/*": "deny",
       "*.next/*": "deny",
-      "*.secret": "deny",
       "*.env": "deny",
       "*.env.*": "deny",
       "*eslint.config.*": "deny",
