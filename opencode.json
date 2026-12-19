@@ -9,7 +9,7 @@
   "permission": {
     "read": {
       "*.env.demo.example": "allow",
-      "evals/*": "deny",
+      "evals/*": "deny"
     },
     "edit": {
       "*.test.ts": "deny",
