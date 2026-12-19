@@ -79,3 +79,5 @@ Next.js, Supabase, ESLint, Prettier, Vitest und Lighthouse gleich mit einrichtet
 - Lizenzinformationen zu openweight und opensource und Datenschutzinformationen mit KI recherchiert
 - Unbekannte Begriffe von KI erklären lassen
 - Dokumentation des Sandbox und Permission Konzepts von KI vorformulieren lassen und an unsere Entscheidungsgründe angepasst
+- Unterstützung bei der Recherche zu den OWASP Top 10
+- Unterstützung bei der Ermittlung der Lizenzen der Abhängigkeiten
